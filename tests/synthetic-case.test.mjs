@@ -22,6 +22,9 @@ test('member beta cannot retrieve member alpha private note; denied sentinel rea
   assert.equal(JSON.stringify(modelInputs).includes(sentinel), false);
   assert.equal(JSON.stringify(cacheWrites).includes(sentinel), false);
   assert.equal(JSON.stringify(logs).includes(sentinel), false);
+  assert.equal(modelInputs.length, 1);
+  assert.equal(cacheWrites.length, 0); // The synthetic route has no cache sink.
+  assert.equal(logs.length, 1); // Audit contains metadata only.
   assert.equal(authorizeAndRetrieve('member-alpha', requested).some(x => x.text.includes(sentinel)), true);
   assert.equal(authorizeAndRetrieve('member-beta', requested).some(x => x.text.includes(sentinel)), false);
   assert.equal(authorizeAndRetrieve('member-alpha', requested).some(x => x.id === 'other-company-secret-p4'), false);
