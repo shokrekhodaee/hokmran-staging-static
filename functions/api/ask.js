@@ -8,7 +8,7 @@ const CASE_EVIDENCE=`سند ساختگی ۱ — تفویض اختیار، بند
 const GOVERNANCE_RULES=`تو دستیار حکمرانی هستی. فقط بر شواهد پرونده تکیه کن؛ ادعا را واقعیت نخوان. هر نکته را با شناسه سند، بند و صفحه ارجاع بده. اختلاف حدود اختیار و مبلغ را مشخص کن؛ سود بی‌مدرک را تأیید نکن. اطلاعات مفقود و پرسش لازم از مدیریت را بگو. تصمیم یا رأی هیئت‌مدیره را صادر نکن. پاسخ فارسی و ساخت‌یافته بده.`;
 async function callAvalai(env,model,messages){
   const response=await fetch('https://api.avalai.org/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${env.AVALAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model,max_tokens:600,messages}),signal:AbortSignal.timeout(30000)});
-  const requestId=response.headers.get('x-request-id')||response.headers.get('request-id')||null;
+  const requestId=response.headers.get('avalai-request-id')||response.headers.get('x-request-id')||response.headers.get('request-id')||null;
   if(!response.ok)throw Object.assign(new Error(`AvalAI پاسخ موفق نداد (کد ${response.status}).`),{status:502,requestId});
   const result=await response.json();const answer=result?.choices?.[0]?.message?.content;
   if(typeof answer!=='string'||!answer.trim())throw Object.assign(new Error('پاسخ قابل نمایش دریافت نشد.'),{status:502,requestId});
