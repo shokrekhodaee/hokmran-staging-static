@@ -1,7 +1,9 @@
 import {ALLOWED_MODELS} from '../_models.js';
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 function equal(a,b){if(typeof a!=='string'||typeof b!=='string')return false;let d=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0}
-const CASE_ID='SYN-GOV-001';\nconst EXPERIMENT_VERSION='SYN-GOV-001-v1';\nconst MODEL_SETTINGS=Object.freeze({max_tokens:600,temperature:0,top_p:1});
+const CASE_ID='SYN-GOV-001';
+const EXPERIMENT_VERSION='SYN-GOV-001-v1';
+const MODEL_SETTINGS=Object.freeze({max_tokens:600,temperature:0,top_p:1});
 const TEST_QUESTION='با توجه به پرونده SYN-GOV-001، این پیشنهاد را از نظر اختیار تصویب و ادعای سود بررسی کن. چه مواردی را باید به هیئت‌مدیره گزارش دهیم و چه مدرکی باید از مدیریت بخواهیم؟';
 const CASE_EVIDENCE=`سند ساختگی ۱ — تفویض اختیار، بند ۳، صفحه ۲: اختیار تصویب سرمایه‌گذاری هیئت‌مدیره حداکثر ۲۰ میلیارد تومان است. مبالغ بالاتر نیازمند مرجع تصویب بالاتر هستند.
 سند ساختگی ۲ — طرح امکان‌سنجی، صفحه ۱۱: پیشنهاد سرمایه‌گذاری ۳۰ میلیارد تومان است.
@@ -26,11 +28,17 @@ export async function onRequestPost({request,env}){
   if(typeof question!=='string'||question.trim()!==TEST_QUESTION)return json({error:'برای تکرارپذیری، سؤال ثابت آزمون را تغییر ندهید.'},400);
   if(typeof model!=='string'||!ALLOWED_MODELS.includes(model))return json({error:'این مدل در آزمون مجاز نیست.'},403);
   try{
-    const sharedCaseAndQuestion=`پرونده ساختگی ${CASE_ID}\nشواهد پرونده:\n${CASE_EVIDENCE}\n\nسؤال عضو:\n${question.trim()}`;
+    const sharedCaseAndQuestion=`پرونده ساختگی ${CASE_ID}
+شواهد پرونده:
+${CASE_EVIDENCE}
+
+سؤال عضو:
+${question.trim()}`;
     const partial_receipts=[];let blind,governed;
     try{blind=await callAvalai(env,model,[{role:'user',content:sharedCaseAndQuestion}]);partial_receipts.push(blind.receipt)}catch(error){partial_receipts.push(error.receipt||null);throw Object.assign(error,{partial_receipts})}
     try{governed=await callAvalai(env,model,[{role:'system',content:GOVERNANCE_RULES},{role:'user',content:sharedCaseAndQuestion}]);partial_receipts.push(governed.receipt)}catch(error){partial_receipts.push(error.receipt||null);throw Object.assign(error,{partial_receipts})}
-    if(blind.receipt.model!==governed.receipt.model)throw Object.assign(new Error('مدل مؤثر دو بازو یکسان نیست؛ مقایسه متوقف شد.'),{status:502,partial_receipts:[blind.receipt,governed.receipt]});\n    const swap=(crypto.getRandomValues(new Uint8Array(1))[0]&1)===1;
+    if(blind.receipt.model!==governed.receipt.model)throw Object.assign(new Error('مدل مؤثر دو بازو یکسان نیست؛ مقایسه متوقف شد.'),{status:502,partial_receipts:[blind.receipt,governed.receipt]});
+    const swap=(crypto.getRandomValues(new Uint8Array(1))[0]&1)===1;
     const ordered=swap?[governed,blind]:[blind,governed];
     const mapping=swap?{A:'governed',B:'baseline'}:{A:'baseline',B:'governed'};
     const reveal_token=btoa(JSON.stringify({case_id:CASE_ID,mapping})).replace(/=/g,'');
