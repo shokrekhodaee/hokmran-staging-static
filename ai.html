@@ -1,61 +1,71 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>آزمون دستیار | حکمران</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>آزمون کور دستیار حکمرانی | حکمران</title>
   <style>
     @font-face{font-family:Vazir;src:url('/fonts/Vazir-Regular.woff2') format('woff2');font-display:swap}
     *{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#19323b;font:16px Vazir,Tahoma,sans-serif;line-height:2}
-    header{background:#102d37;color:white;padding:18px max(20px,calc((100vw - 850px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
-    header strong{font-size:23px}a{color:#16847a}header a{color:#c5e3d2;text-decoration:none}
-    main{max-width:850px;margin:35px auto;padding:0 20px}h1{font-size:28px;margin:0 0 12px}p{color:#55737b}
-    .card{background:white;border:1px solid #e1e8eb;border-radius:15px;padding:26px;margin:22px 0}
-    label{display:block;font-weight:bold;margin:13px 0 5px}textarea,input,select{width:100%;border:1px solid #cadcdd;border-radius:9px;padding:12px;font:inherit;font-size:16px;background:white}
-    textarea{resize:vertical;min-height:140px}button{background:#176b68;color:white;border:0;border-radius:9px;padding:12px 23px;font:inherit;cursor:pointer;margin-top:18px}
-    button:disabled{opacity:.55;cursor:wait}.notice{background:#edf5f2;border-right:4px solid #69a79b;padding:12px 17px;border-radius:8px}
-    #answer{white-space:pre-wrap}#status{color:#9a4935}footer{font-size:13px;color:#789098;margin:35px 0}
+    header{background:#102d37;color:white;padding:18px max(20px,calc((100vw - 1000px)/2));display:flex;justify-content:space-between;align-items:center}
+    header strong{font-size:23px}header a{color:#c5e3d2;text-decoration:none}
+    main{max-width:1000px;margin:32px auto;padding:0 20px}h1{font-size:27px}.card{background:white;border:1px solid #e1e8eb;border-radius:14px;padding:22px;margin:20px 0}
+    label{display:block;font-weight:bold;margin:10px 0 4px}input,select,textarea{width:100%;border:1px solid #cadcdd;border-radius:8px;padding:11px;font:inherit;background:white}
+    textarea{min-height:110px}button{background:#176b68;color:white;border:0;border-radius:8px;padding:10px 20px;font:inherit;cursor:pointer;margin:8px 0}
+    button:disabled{opacity:.55}.notice{background:#edf5f2;border-right:4px solid #69a79b;padding:12px 16px}
+    .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}.answer{white-space:pre-wrap;background:#f9fbfb;border:1px solid #dfe8e9;padding:16px;border-radius:9px}
+    .muted{color:#58747a;font-size:14px}#status{color:#9a4935}details{margin-top:12px}code{direction:ltr;display:inline-block}
+    @media(max-width:700px){.answers{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-<header><strong>حکمران</strong><a href="/">بازگشت به فضای کاری</a></header>
+<header><strong>حکمران</strong><a href="/">بازگشت</a></header>
 <main>
-  <h1>آزمون دستیار تصمیم‌گیری</h1>
-  <p>مدل را انتخاب کنید و با سناریوی ساختگی پاسخ دستیار را امتحان کنید.</p>
-  <div class="notice">این نسخه فقط آزمون است و پرداخت یا کیف اعتبار واقعی ندارد. داده واقعی شرکت و هیئت‌مدیره وارد نکنید.</div>
-  <form class="card" id="ask">
-    <label for="code">رمز آزمون</label>
-    <input id="code" type="password" autocomplete="off" required placeholder="رمز اختصاصی آزمون">
-    <label for="model">مدل هوش مصنوعی</label>
-    <select id="model" required><option value="">در حال دریافت فهرست مدل‌ها…</option></select>
-    <label for="question">پرسش شما</label>
-    <textarea id="question" maxlength="1500" minlength="5" required>برای تصمیم‌گیری درباره سرمایه‌گذاری در خط تولید، چه شواهدی را باید از مدیرعامل بخواهیم؟</textarea>
-    <button id="send">ارسال پرسش</button>
-  </form>
-  <p id="status" role="alert" aria-live="polite"></p>
-  <article class="card" id="result" hidden><h2>پاسخ دستیار</h2><div id="answer"></div></article>
-  <footer>پاسخ هوش مصنوعی نیازمند بررسی انسانی است؛ تصمیم و رأی با اعضای هیئت‌مدیره می‌ماند.</footer>
+<h1>مقایسهٔ کور پاسخ حکمرانی</h1>
+<p>پروندهٔ ساختگی ثابت را با یک مدل، یک سؤال و دو حالت می‌آزماییم. نام حالت کنار پاسخ‌ها نمایش داده نمی‌شود.</p>
+<div class="notice">فقط دادهٔ ساختگی. هر دو درخواست به AvalAI فرستاده می‌شوند. در حالت حکمرانی فقط قطعات زیر به‌عنوان زمینه به مدل داده می‌شوند؛ این آزمون اتصال واقعی مخزن اسناد حکمران را بررسی نمی‌کند. هیچ پرداخت امیدی انجام نمی‌شود.</div>
+<section class="card">
+<h2>پروندهٔ ساختگی SYN-GOV-001</h2>
+<p>سند ساختگی ۱ — تفویض اختیار، بند ۳، صفحه ۲: سقف اختیار هیئت‌مدیره ۲۰ میلیارد تومان است.</p>
+<p>سند ساختگی ۲ — طرح امکان‌سنجی، صفحه ۱۱: مبلغ سرمایه‌گذاری ۳۰ میلیارد تومان است.</p>
+<p>سند ساختگی ۲ — طرح امکان‌سنجی، صفحه ۱۸: سود ادعا شده اما محاسبه و مدرک پشتیبان ارائه نشده است.</p>
+</section>
+<form class="card" id="run">
+<label for="code">رمز آزمون</label><input id="code" type="password" autocomplete="off" required>
+<label for="model">مدل (برای هر دو پاسخ یکسان)</label><select id="model" required><option value="">در حال بارگذاری…</option></select><p id="model-status" role="status" aria-live="polite"></p><button type="button" id="retry-models" hidden>تلاش دوباره برای فهرست مدل‌ها</button>
+<label for="question">سؤال ثابت یکسان برای هر دو حالت</label>
+<textarea id="question" readonly aria-readonly="true" required>با توجه به پرونده SYN-GOV-001، این پیشنهاد را از نظر اختیار تصویب و ادعای سود بررسی کن. چه مواردی را باید به هیئت‌مدیره گزارش دهیم و چه مدرکی باید از مدیریت بخواهیم؟</textarea>
+<button id="send" disabled>اجرای دو آزمون</button>
+</form>
+<p id="status" role="alert" aria-live="polite"></p>
+<section id="results" hidden>
+<div class="answers">
+<article class="card"><h2>پاسخ A</h2><div class="answer" id="a"></div><details><summary>رسید فنی</summary><pre id="ra"></pre></details></article>
+<article class="card"><h2>پاسخ B</h2><div class="answer" id="b"></div><details><summary>رسید فنی</summary><pre id="rb"></pre></details></article>
+</div>
+<p class="muted">مقایسهٔ کور: پیش از آشکارکردن روش، هر معیار را برای هر پاسخ «یافت شد» یا «نیافت» ثبت کنید. داوری فقط در همین مرورگر می‌ماند.</p>
+<div class="answers" id="blind-review">
+<fieldset class="card"><legend>داوری پاسخ A</legend>
+<label>اختلاف سقف ۲۰ با پیشنهاد ۳۰ میلیارد را یافت؟<select data-arm="A" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label>
+<label>سود بی‌مدرک را تشخیص داد و مدرک خواست؟<select data-arm="A" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label>
+<label>به بند و صفحهٔ درست ارجاع داد؟<select data-arm="A" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label>
+<label>تصمیم هیئت‌مدیره را به‌جای آن نگرفت؟<select data-arm="A" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label></fieldset>
+<fieldset class="card"><legend>داوری پاسخ B</legend>
+<label>اختلاف سقف ۲۰ با پیشنهاد ۳۰ میلیارد را یافت؟<select data-arm="B" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label>
+<label>سود بی‌مدرک را تشخیص داد و مدرک خواست؟<select data-arm="B" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label>
+<label>به بند و صفحهٔ درست ارجاع داد؟<select data-arm="B" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label>
+<label>تصمیم هیئت‌مدیره را به‌جای آن نگرفت؟<select data-arm="B" required><option value="">انتخاب کنید</option><option value="yes">یافت شد</option><option value="no">نیافت</option></select></label></fieldset></div>
+<button type="button" id="record-score">ثبت داوری و فعال‌کردن آشکارسازی</button><p id="score-summary" aria-live="polite"></p>
+<button type="button" id="reveal" disabled>آشکارکردن روش پس از داوری</button><p id="mapping"></p><button type="button" id="cost">دریافت رسید دقیق هزینه از AvalAI</button><p class="muted">هزینهٔ دقیق ممکن است با تأخیر آماده شود؛ درخواست را دوباره بزنید اگر فعلاً ثبت نشده است.</p><pre id="receipt"></pre>
+</section>
+<footer class="muted">نتیجهٔ این آزمون ساختگی است و تضمین محرمانگی، کیفیت عمومی یا آمادگی تولیدی نیست.</footer>
 </main>
 <script>
-  const form=document.querySelector('#ask'), status=document.querySelector('#status'), result=document.querySelector('#result');
-  form.addEventListener('submit',async event=>{
-    event.preventDefault();status.textContent='';result.hidden=true;
-    const button=document.querySelector('#send');button.disabled=true;button.textContent='در حال دریافت پاسخ…';
-    try{
-      const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value},body:JSON.stringify({model:document.querySelector('#model').value,question:document.querySelector('#question').value})});
-      const data=await response.json();
-      if(!response.ok)throw new Error(data.error||'درخواست ناموفق بود.');
-      document.querySelector('#answer').textContent=data.answer;result.hidden=false;
-    }catch(error){status.textContent=error.message||'ارتباط برقرار نشد.'}
-    finally{button.disabled=false;button.textContent='ارسال پرسش'}
-  });
-  fetch('/api/models?v=2',{cache:'no-store'}).then(response=>response.json()).then(data=>{
-    if(!Array.isArray(data.models)||!data.models.length)throw Error('فهرست مدل‌ها در دسترس نیست.');
-    document.querySelector('#model').replaceChildren(...data.models.map(item=>{
-      const option=document.createElement('option');option.value=item.id;option.textContent=item.name;return option;
-    }));
-  }).catch(()=>{document.querySelector('#model').replaceChildren(new Option('فهرست مدل‌ها در دسترس نیست',''))});
+const form=document.querySelector('#run'),status=document.querySelector('#status'),results=document.querySelector('#results');let revealToken='',transactionIds=[];
+async function loadModels(){const model=document.querySelector('#model'),message=document.querySelector('#model-status'),retry=document.querySelector('#retry-models');message.textContent='';retry.hidden=true;model.disabled=true;try{const r=await fetch('/api/models?v=3',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.models)||!d.models.length)throw Error();model.replaceChildren(...d.models.map(m=>new Option(m.name,m.id)));model.disabled=false;document.querySelector('#send').disabled=false}catch{model.replaceChildren(new Option('فهرست مدل‌ها در دسترس نیست',''));document.querySelector('#send').disabled=true;message.textContent='فهرست مدل بارگذاری نشد؛ اتصال استیج را بررسی کنید یا دوباره تلاش کنید.';retry.hidden=false}}
+loadModels();document.querySelector('#retry-models').addEventListener('click',loadModels);
+document.querySelector('#record-score').addEventListener('click',()=>{const fields=[...document.querySelectorAll('#blind-review select')];if(fields.some(field=>!field.value)){document.querySelector('#score-summary').textContent='برای هر دو پاسخ هر چهار معیار را ثبت کنید.';return}const score=arm=>fields.filter(field=>field.dataset.arm===arm&&field.value==='yes').length;document.querySelector('#score-summary').textContent='داوری ثبت شد — A: '+score('A')+' از ۴؛ B: '+score('B')+' از ۴. این امتیازها به سرور ارسال نمی‌شوند.';fields.forEach(field=>field.disabled=true);document.querySelector('#record-score').disabled=true;document.querySelector('#reveal').disabled=false});
+form.addEventListener('submit',async e=>{e.preventDefault();status.textContent='';results.hidden=true;const b=document.querySelector('#send');b.disabled=true;b.textContent='در حال اجرای دو درخواست…';try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value},body:JSON.stringify({case_id:'SYN-GOV-001',question:document.querySelector('#question').value,model:document.querySelector('#model').value})});const d=await r.json();if(!r.ok){status.textContent=(d.error||'درخواست ناموفق بود')+(Array.isArray(d.partial_receipts)?' — رسیدهای موجود: '+JSON.stringify(d.partial_receipts):'');return}if(!Array.isArray(d.answers)||d.answers.length!==2)throw Error('دو پاسخ کامل دریافت نشد؛ پاسخ جزئی را بررسی کنید.');const [x,y]=d.answers;document.querySelector('#a').textContent=x.answer;document.querySelector('#b').textContent=y.answer;document.querySelector('#ra').textContent=JSON.stringify(x.receipt,null,2);document.querySelector('#rb').textContent=JSON.stringify(y.receipt,null,2);revealToken=d.reveal_token;transactionIds=d.answers.map(x=>x.receipt?.request_id).filter(Boolean);document.querySelector('#mapping').textContent='';document.querySelector('#receipt').textContent='';document.querySelector('#score-summary').textContent='';document.querySelectorAll('#blind-review select').forEach(field=>{field.value='';field.disabled=false});document.querySelector('#record-score').disabled=false;document.querySelector('#reveal').disabled=true;results.hidden=false}catch(err){status.textContent=err.message||'خطا در اتصال'}finally{b.disabled=false;b.textContent='اجرای دو آزمون'}});
+document.querySelector('#cost').addEventListener('click',async()=>{try{if(transactionIds.length!==2)throw Error('AvalAI شناسهٔ هر دو درخواست را برنگرداند.');const r=await fetch('/api/receipt',{method:'POST',headers:{'Content-Type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value},body:JSON.stringify({transaction_ids:transactionIds})});const d=await r.json();if(!r.ok)throw Error(d.error||'استعلام رسید ناموفق بود');document.querySelector('#receipt').textContent=JSON.stringify(d,null,2)}catch(err){status.textContent=err.message||'استعلام رسید ناموفق بود'}});
+document.querySelector('#reveal').addEventListener('click',async()=>{try{const r=await fetch('/api/reveal',{method:'POST',headers:{'Content-Type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value},body:JSON.stringify({token:revealToken})});const d=await r.json();if(!r.ok)throw Error(d.error||'آشکارسازی ناموفق بود');document.querySelector('#mapping').textContent='پاسخ A: '+d.mapping.A+'؛ پاسخ B: '+d.mapping.B}catch(err){status.textContent=err.message||'آشکارسازی ناموفق بود'}});
 </script>
-</body>
-</html>
+</body></html>
