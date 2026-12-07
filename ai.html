@@ -32,8 +32,8 @@
 <form class="card" id="run">
 <label for="code">رمز آزمون</label><input id="code" type="password" autocomplete="off" required>
 <label for="model">مدل (برای هر دو پاسخ یکسان)</label><select id="model" required><option value="">در حال بارگذاری…</option></select>
-<label for="question">سؤال یکسان برای هر دو حالت</label>
-<textarea id="question" required>با توجه به پرونده SYN-GOV-001، این پیشنهاد را از نظر اختیار تصویب و ادعای سود بررسی کن. چه مواردی را باید به هیئت‌مدیره گزارش دهیم و چه مدرکی باید از مدیریت بخواهیم؟</textarea>
+<label for="question">سؤال ثابت یکسان برای هر دو حالت</label>
+<textarea id="question" readonly aria-readonly="true" required>با توجه به پرونده SYN-GOV-001، این پیشنهاد را از نظر اختیار تصویب و ادعای سود بررسی کن. چه مواردی را باید به هیئت‌مدیره گزارش دهیم و چه مدرکی باید از مدیریت بخواهیم؟</textarea>
 <button id="send">اجرای دو آزمون</button>
 </form>
 <p id="status" role="alert" aria-live="polite"></p>
