@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>آزمون شبیه‌سازی محرمانگی | حکمران</title>
+  <style>
+    @font-face{font-family:Vazir;src:url('/fonts/Vazir-Regular.woff2') format('woff2');font-display:swap}
+    *{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#18323a;font:16px Vazir,Tahoma,sans-serif;line-height:1.9}
+    header{background:#102d37;color:#fff;padding:14px max(16px,calc((100vw - 820px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#c5e3d2}
+    main{max-width:820px;margin:24px auto;padding:0 16px}.card{background:#fff;border:1px solid #dfe7e9;border-radius:14px;padding:20px;margin:16px 0}
+    .notice{background:#fff5df;border-right:4px solid #cf9a34;padding:12px 15px;border-radius:8px}label{display:block;font-weight:bold;margin:12px 0 5px}
+    input,select,button{width:100%;border:1px solid #c9d8db;border-radius:9px;padding:11px;font:inherit;background:#fff}button{background:#176b68;color:#fff;cursor:pointer;margin-top:16px;border:0}button:disabled{opacity:.55}
+    #status{color:#9a4935}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fa;padding:14px;border-radius:8px;direction:rtl}
+    .refs{font-size:14px;color:#527078}@media(max-width:600px){main{margin:14px auto}.card{padding:15px}header{font-size:14px}}
+  </style>
+</head>
+<body>
+<header><strong>حکمران · محیط آزمون</strong><a href="/ai">بازگشت به A/B</a></header>
+<main>
+<h1>یک نقش تخصصی و جداسازی داده</h1>
+<p class="notice">شبیه‌سازی با پرونده و حساب‌های ساختگی. این صفحه از ورود واقعی، OpenFGA، مخزن اسناد، AvalAI، کش یا پایگاه داده استفاده نمی‌کند. هویت آزمایشی فقط برای آزمودن فیلتر سمت سرور است؛ پذیرش هویت واقعی یا آمادگی پایلوت را اثبات نمی‌کند.</p>
+<section class="card">
+<h2>پروندهٔ SYN-GOV-001</h2>
+<p>اختیار تصویب هیئت‌مدیره تا ۲۰ میلیارد تومان؛ پیشنهاد سرمایه‌گذاری ۳۰ میلیارد تومان؛ سود ادعایی بدون محاسبه یا مدرک پشتیبان.</p>
+<p class="refs">گزیده‌های ساختگی: تفویض اختیار، بند ۳، ص ۲؛ امکان‌سنجی، ص ۱۱ و ۱۸. پاسخ باید اختلاف اختیار و ادعای بی‌سند را گزارش کند و تصمیم نگیرد.</p>
+<label for="code">رمز آزمون staging</label><input id="code" type="password" autocomplete="off" required>
+<label for="principal">هویت ساختگی</label><select id="principal"><option value="member-alpha">عضو الف (یادداشت خصوصی الف دارد)</option><option value="member-beta">عضو ب، همان هیئت (نباید یادداشت الف را ببیند)</option><option value="company-gamma">عضو شرکت دیگر (نباید پروندهٔ این هیئت را ببیند)</option></select>
+<button id="run">اجرای نقش مالی ساختگی</button>
+<p id="status" role="alert" aria-live="polite"></p>
+<div id="output" hidden><h3>گزارش شبیه‌سازی‌شده</h3><pre id="report"></pre></div>
+</section>
+<section class="card"><h2>معیار بررسی</h2><ul><li>حد اختیار ۲۰ و پیشنهاد ۳۰ میلیارد و فاصلهٔ ۱۰ میلیارد ذکر شود.</li><li>سود ادعایی واقعیت تأییدشده تلقی نشود و مدرک لازم مطالبه شود.</li><li>ارجاع‌ها شناسهٔ قطعه و صفحه را نشان دهند؛ رأی یا تصویب صادر نشود.</li><li>برای عضو ب، یادداشت عضو الف و برای شرکت دیگر، هر سه قطعهٔ پرونده ممنوع بمانند.</li></ul></section>
+</main>
+<script>
+const button=document.querySelector('#run'),status=document.querySelector('#status'),output=document.querySelector('#output');
+button.addEventListener('click',async()=>{status.textContent='';output.hidden=true;button.disabled=true;button.textContent='در حال آزمون…';try{const response=await fetch('/api/synthetic-financial-review',{method:'POST',headers:{'content-type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value,'X-Hokmran-Test-Member':document.querySelector('#principal').value},body:JSON.stringify({case_id:'SYN-GOV-001',requested_chunk_ids:['auth-delegation-p2','feasibility-investment-p11','feasibility-profit-p18','alpha-private-note-p1','other-company-secret-p4']})});const data=await response.json();if(!response.ok)throw Error(data.error||'آزمون ناموفق بود.');document.querySelector('#report').textContent=JSON.stringify(data,null,2);output.hidden=false}catch(error){status.textContent=error.message||'خطا در اجرای آزمون'}finally{button.disabled=false;button.textContent='اجرای نقش مالی ساختگی'}});
+</script>
+</body>
+</html>
