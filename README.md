@@ -13,4 +13,4 @@ This repository contains the synthetic-data web preview and a limited Pages Func
 
 Build the approved web preview in the private repository, check the JavaScript bundle and UI, then copy only the resulting static files into this repository. Keep source code, secrets, private documents, and backend configuration out of this public repository. Verify the Pages workflow, DNS, HTTPS, and browser behavior after each update.
 
-The preview has no operational registration, email, or private-data access. `/ai.html` supports synthetic-only questions behind a server-side test access code. Never enter real board or company information.
+The preview has no operational registration, email, or private-data access. `/ai.html` supports synthetic-only questions and model selection behind a server-side test access code. The AvalAI key belongs to Hokmran and stays in the server secret. Customer wallet, price display, and payment are future work; no real charging is available in this preview. Never enter real board or company information.
