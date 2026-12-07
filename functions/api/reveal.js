@@ -5,5 +5,5 @@ export async function onRequestPost({request,env}){
  if(!equal(request.headers.get('X-Hokmran-Test-Code'),env.TEST_ACCESS_CODE))return json({error:'رمز آزمون درست نیست.'},403);
  let body;try{body=await request.json()}catch{return json({error:'درخواست نامعتبر است.'},400)}
  if(typeof body?.token!=='string'||body.token.length>1000)return json({error:'توکن افشا نامعتبر است.'},400);
- try{const padded=body.token.replace(/-/g,'+').replace(/_/g,'/');const data=JSON.parse(atob(padded));if(data.case_id!=='SYN-GOV-001'||!data.mapping?.A||!data.mapping?.B)return json({error:'توکن افشا نامعتبر است.'},400);return json({mapping:data.mapping})}catch{return json({error:'توکن افشا نامعتبر است.'},400)}
+ try{const padded=body.token.replace(/-/g,'+').replace(/_/g,'/');const data=JSON.parse(atob(padded));if(data.case_id!=='SYN-GOV-001'||!data.mapping?.A||!data.mapping?.B)return json({error:'توکن افشا نامعتبر است.'},400);const labels={baseline:'مدل پایه بدون قواعد',governed:'قواعد و زمینه حکمران'};if(!['baseline','governed'].includes(data.mapping.A)||!['baseline','governed'].includes(data.mapping.B))return json({error:'توکن افشا نامعتبر است.'},400);return json({mapping:{A:labels[data.mapping.A],B:labels[data.mapping.B]}})}catch{return json({error:'توکن افشا نامعتبر است.'},400)}
 }
