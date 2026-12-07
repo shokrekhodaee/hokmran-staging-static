@@ -2,38 +2,98 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow"><title>آزمون شبیه‌سازی محرمانگی | حکمران</title>
+  <meta name="robots" content="noindex,nofollow"><title>مسیر ساختگی پرونده و رضایت | حکمران</title>
   <style>
     @font-face{font-family:Vazir;src:url('/fonts/Vazir-Regular.woff2') format('woff2');font-display:swap}
     *{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#18323a;font:16px Vazir,Tahoma,sans-serif;line-height:1.9}
-    header{background:#102d37;color:#fff;padding:14px max(16px,calc((100vw - 820px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#c5e3d2}
-    main{max-width:820px;margin:24px auto;padding:0 16px}.card{background:#fff;border:1px solid #dfe7e9;border-radius:14px;padding:20px;margin:16px 0}
+    header{background:#102d37;color:#fff;padding:14px max(16px,calc((100vw - 860px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}header a{color:#c5e3d2}
+    main{max-width:860px;margin:24px auto;padding:0 16px}.card{background:#fff;border:1px solid #dfe7e9;border-radius:14px;padding:20px;margin:16px 0}
     .notice{background:#fff5df;border-right:4px solid #cf9a34;padding:12px 15px;border-radius:8px}label{display:block;font-weight:bold;margin:12px 0 5px}
-    input,select,button{width:100%;border:1px solid #c9d8db;border-radius:9px;padding:11px;font:inherit;background:#fff}button{background:#176b68;color:#fff;cursor:pointer;margin-top:16px;border:0}button:disabled{opacity:.55}
-    #status{color:#9a4935}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fa;padding:14px;border-radius:8px;direction:rtl}
-    .refs{font-size:14px;color:#527078}@media(max-width:600px){main{margin:14px auto}.card{padding:15px}header{font-size:14px}}
+    input,select,button{width:100%;border:1px solid #c9d8db;border-radius:9px;padding:11px;font:inherit;background:#fff}input[type=checkbox]{width:auto;accent-color:#176b68}
+    button{background:#176b68;color:#fff;cursor:pointer;margin-top:14px;border:0}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#fff;color:#176b68;border:1px solid #176b68}
+    #status{color:#9a4935;min-height:1.5em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fa;padding:14px;border-radius:8px;direction:rtl}
+    .refs{font-size:14px;color:#527078}.profile-sources{display:grid;grid-template-columns:1fr;gap:4px;margin:8px 0}.profile-sources label,.consent-row{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+    .badge{display:inline-block;background:#e8f2ee;color:#245c51;border-radius:999px;padding:2px 10px;font-size:13px}.private-note{border-right:3px solid #758a91;padding:8px 12px;background:#f8fafb}
+    @media(max-width:600px){main{margin:14px auto}.card{padding:15px}header{font-size:14px}}
   </style>
 </head>
 <body>
-<header><strong>حکمران · محیط آزمون</strong><a href="/ai">بازگشت به A/B</a></header>
+<header><strong>حکمران · پیش‌نمایش ساختگی</strong><a href="/ai">بازگشت به A/B</a></header>
 <main>
-<h1>یک نقش تخصصی و جداسازی داده</h1>
-<p class="notice">شبیه‌سازی با پرونده و حساب‌های ساختگی. این صفحه از ورود واقعی، OpenFGA، مخزن اسناد، AvalAI، کش یا پایگاه داده استفاده نمی‌کند. هویت آزمایشی فقط برای آزمودن فیلتر سمت سرور است؛ پذیرش هویت واقعی یا آمادگی پایلوت را اثبات نمی‌کند.</p>
-<section class="card">
-<h2>پروندهٔ SYN-GOV-001</h2>
-<p>اختیار تصویب هیئت‌مدیره تا ۲۰ میلیارد تومان؛ پیشنهاد سرمایه‌گذاری ۳۰ میلیارد تومان؛ سود ادعایی بدون محاسبه یا مدرک پشتیبان.</p>
-<p class="refs">گزیده‌های ساختگی: تفویض اختیار، بند ۳، ص ۲؛ امکان‌سنجی، ص ۱۱ و ۱۸. پاسخ باید اختلاف اختیار و ادعای بی‌سند را گزارش کند و تصمیم نگیرد.</p>
-<form id="simulation-form"><label for="code">رمز آزمون staging</label><input id="code" type="password" autocomplete="off" required>
-<label for="principal">هویت ساختگی</label><select id="principal"><option value="member-alpha">عضو الف (یادداشت خصوصی الف دارد)</option><option value="member-beta">عضو ب، همان هیئت (نباید یادداشت الف را ببیند)</option><option value="company-gamma">عضو شرکت دیگر (نباید پروندهٔ این هیئت را ببیند)</option></select>
-<button id="run" type="submit">اجرای نقش مالی ساختگی</button></form>
-<p id="status" role="alert" aria-live="polite"></p>
-<div id="output" hidden><h3>گزارش قطعی روی دادهٔ ساختگی</h3><pre id="report"></pre></div>
-</section>
-<section class="card"><h2>معیار بررسی</h2><ul><li>حد اختیار ۲۰ و پیشنهاد ۳۰ میلیارد و فاصلهٔ ۱۰ میلیارد ذکر شود.</li><li>سود ادعایی واقعیت تأییدشده تلقی نشود و مدرک لازم مطالبه شود.</li><li>ارجاع‌ها شناسهٔ قطعه و صفحه را نشان دهند؛ رأی یا تصویب صادر نشود.</li><li>برای عضو ب، یادداشت عضو الف و برای شرکت دیگر، هر سه قطعهٔ پرونده ممنوع بمانند.</li></ul></section>
+  <h1>پرونده، گزارش مالی و کنترل داده شخصی</h1>
+  <p class="notice"><strong>فقط شبیه‌سازی:</strong> حساب‌ها، سندها و یادداشت‌ها ساختگی‌اند. انتخاب حساب از مرورگر قابل جعل است و احراز هویت واقعی نیست. این مسیر به OpenFGA، مخزن اسناد، مدل، پایگاه داده یا کش متصل نیست؛ گزارش قطعی از گزیده‌های ثابت ساخته می‌شود و فقط در همین صفحه دیده می‌شود.</p>
+  <section class="card">
+    <h2>پروندهٔ SYN-GOV-001</h2>
+    <p>اختیار تصویب هیئت‌مدیره تا ۲۰ میلیارد تومان؛ پیشنهاد سرمایه‌گذاری ۳۰ میلیارد تومان؛ برای سود ادعایی محاسبه یا مدرک پشتیبان وجود ندارد.</p>
+    <p class="refs">گزیده‌های ساختگی: تفویض اختیار، بند ۳، صفحهٔ ۲؛ امکان‌سنجی، صفحهٔ ۱۱ و ۱۸. انتظار: اختلاف اختیار و سود بی‌سند گزارش شود و تصمیم با هیئت‌مدیره بماند.</p>
+    <label for="principal">حساب ساختگی فعال</label>
+    <select id="principal">
+      <option value="member-alpha">عضو الف، هیئت SYN-BOARD-A</option>
+      <option value="member-beta">عضو ب، همان هیئت</option>
+      <option value="company-gamma">عضو شرکت دیگر، SYN-BOARD-C</option>
+    </select>
+    <button id="run" type="button">اجرای گزارش ساختگی برای این حساب</button>
+    <p id="status" role="alert" aria-live="polite"></p>
+    <div id="report-panel" hidden>
+      <h3>گزارش ساختگیِ نشست جاری <span class="badge">بدون تصمیم‌گیری</span></h3>
+      <div id="report"></div>
+      <h4>ارجاع گزیده‌های مجاز</h4><ul id="citations"></ul>
+    </div>
+  </section>
+  <section class="card">
+    <h2>یادداشت خصوصیِ حساب ساختگی</h2>
+    <p class="refs">یادداشت فقط برای نمایش جداسازی در این نمونه است و هرگز به نقش مالی ارسال نمی‌شود.</p>
+    <p id="private-note" class="private-note" aria-live="polite">ابتدا حساب ساختگی را انتخاب کنید.</p>
+  </section>
+  <section class="card">
+    <h2>پروفایل اختیاری و رضایت قابل لغو</h2>
+    <p>پیش‌فرض خاموش است. این تعامل فقط در حافظهٔ صفحه اجرا می‌شود؛ چیزی ذخیره یا برای مدل ارسال نمی‌شود.</p>
+    <label class="consent-row"><input id="consent" type="checkbox"><span>برای ساخت یک فرضیهٔ نمایشی از داده‌های انتخاب‌شده رضایت می‌دهم.</span></label>
+    <div id="source-options" class="profile-sources" hidden>
+      <label><input type="checkbox" data-source="scenario">سناریوهای تمرینی ساختگی</label>
+      <label><input type="checkbox" data-source="conversation">گفت‌وگوی نمایشی همین صفحه</label>
+      <label><input type="checkbox" data-source="positions">مواضع/تصمیم‌های مجاز ساختگی خود عضو</label>
+    </div>
+    <button id="build-profile" type="button" disabled>نمایش فرضیهٔ موقت</button>
+    <div id="profile" hidden aria-live="polite"></div>
+    <button id="revoke" class="secondary" type="button" disabled>لغو رضایت و پاک‌کردن دادهٔ نمایشی</button>
+    <p id="consent-status" class="refs" role="status" aria-live="polite">رضایت خاموش است و هیچ پروفایلی ساخته نشده است.</p>
+  </section>
+  <section class="card">
+    <h2>معیارهای بررسی</h2>
+    <ul>
+      <li>عضو الف و ب به گزیده‌های مشترک مجاز پرونده دسترسی دارند؛ یادداشت خصوصی یکدیگر را نمی‌بینند.</li>
+      <li>حساب شرکت دیگر هیچ گزیده‌ای از پروندهٔ این هیئت دریافت نمی‌کند.</li>
+      <li>گزیدهٔ صفحه‌دار در گزارش ارجاع می‌شود؛ قطعهٔ ممنوع وارد نقش مالی نمی‌شود.</li>
+      <li>بدون رضایت، فرضیه ساخته نمی‌شود؛ لغو، فرضیه و انتخاب منابع را از همین نشست پاک می‌کند.</li>
+    </ul>
+  </section>
 </main>
 <script>
-const form=document.querySelector('#simulation-form'),button=document.querySelector('#run'),status=document.querySelector('#status'),output=document.querySelector('#output');
-form.addEventListener('submit',async(event)=>{event.preventDefault();status.textContent='';output.hidden=true;button.disabled=true;button.textContent='در حال آزمون…';try{const response=await fetch('/api/synthetic-financial-review',{method:'POST',headers:{'content-type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value,'X-Hokmran-Test-Member':document.querySelector('#principal').value},body:JSON.stringify({case_id:'SYN-GOV-001',requested_chunk_ids:['auth-delegation-p2','feasibility-investment-p11','feasibility-profit-p18','alpha-private-note-p1','other-company-secret-p4']})});const data=await response.json();if(!response.ok)throw Error(data.error||'آزمون ناموفق بود.');document.querySelector('#report').textContent=JSON.stringify(data,null,2);output.hidden=false}catch(error){status.textContent=error.message||'خطا در اجرای آزمون'}finally{button.disabled=false;button.textContent='اجرای نقش مالی ساختگی'}});
+const requested=['auth-delegation-p2','feasibility-investment-p11','feasibility-profit-p18','alpha-private-note-p1','beta-private-note-p1','other-company-secret-p4'];
+const principal=document.querySelector('#principal'),status=document.querySelector('#status'),reportPanel=document.querySelector('#report-panel');
+const consent=document.querySelector('#consent'),sourceOptions=document.querySelector('#source-options'),sourceInputs=[...document.querySelectorAll('[data-source]')],build=document.querySelector('#build-profile'),revoke=document.querySelector('#revoke');
+function resetPrivateState(){consent.checked=false;sourceInputs.forEach(input=>input.checked=false);sourceOptions.hidden=true;build.disabled=true;revoke.disabled=true;document.querySelector('#profile').hidden=true;document.querySelector('#profile').textContent='';document.querySelector('#consent-status').textContent='رضایت خاموش است و هیچ پروفایلی ساخته نشده است.'}
+async function loadPrivateNote(){const target=document.querySelector('#private-note');target.textContent='در حال بارگیری یادداشت ساختگی…';try{const response=await fetch('/api/synthetic-private-memory',{headers:{'X-Hokmran-Test-Member':principal.value},cache:'no-store'});const data=await response.json();if(!response.ok)throw Error();target.textContent=data.entries.length?data.entries.map(entry=>entry.text).join('؛ '):'برای این حساب ساختگی یادداشت خصوصی در این پرونده وجود ندارد.'}catch{target.textContent='یادداشت ساختگی بارگیری نشد؛ درخواست را دوباره امتحان کنید.'}}
+function updateAccount(){reportPanel.hidden=true;status.textContent='';document.querySelector('#report').textContent='';document.querySelector('#citations').replaceChildren();resetPrivateState();loadPrivateNote()}
+principal.addEventListener('change',updateAccount);
+document.querySelector('#run').addEventListener('click',async()=>{
+  status.textContent='';reportPanel.hidden=true;const button=document.querySelector('#run');button.disabled=true;button.textContent='در حال ساخت گزارش ساختگی…';
+  try{
+    const response=await fetch('/api/synthetic-financial-review',{method:'POST',headers:{'content-type':'application/json','X-Hokmran-Test-Member':principal.value},body:JSON.stringify({case_id:'SYN-GOV-001',requested_chunk_ids:requested})});
+    const data=await response.json();if(!response.ok)throw Error(data.error||'اجرای شبیه‌سازی ناموفق بود.');
+    const report=data.report;const list=document.querySelector('#report');list.replaceChildren();
+    for(const item of report.assessment){const p=document.createElement('p');p.textContent=item;list.append(p)}
+    const decision=document.createElement('p');decision.className='notice';decision.textContent=report.decision_boundary;list.append(decision);
+    const citations=document.querySelector('#citations');for(const ref of report.citations){const li=document.createElement('li');li.textContent=`${ref.document_id}، صفحه ${ref.page}${ref.clause?`، بند ${ref.clause}`:''} (${ref.id})`;citations.append(li)}
+    reportPanel.hidden=false;
+  }catch(error){status.textContent=error.message||'خطا در اجرای شبیه‌سازی'}finally{button.disabled=false;button.textContent='اجرای گزارش ساختگی برای این حساب'}
+});
+consent.addEventListener('change',()=>{sourceOptions.hidden=!consent.checked;if(!consent.checked){sourceInputs.forEach(input=>input.checked=false);document.querySelector('#profile').hidden=true;document.querySelector('#profile').textContent='';document.querySelector('#consent-status').textContent='رضایت خاموش است؛ فرضیه و منابع انتخابی پاک شدند.'}else document.querySelector('#consent-status').textContent='رضایت نمایشی فعال است؛ منبع موردنظر را جداگانه انتخاب کنید.';build.disabled=!consent.checked||!sourceInputs.some(input=>input.checked);revoke.disabled=!consent.checked});
+sourceInputs.forEach(input=>input.addEventListener('change',()=>{build.disabled=!consent.checked||!sourceInputs.some(item=>item.checked)}));
+build.addEventListener('click',()=>{if(!consent.checked||!sourceInputs.some(input=>input.checked))return;const box=document.querySelector('#profile');box.textContent='فرضیهٔ موقت: عضو ساختگی خواهان روشن‌شدن حدود اختیار و پشتوانهٔ سود پیش از جمع‌بندی است. این نتیجه فقط نمایش تعامل است و یادگیری واقعی انجام نشده.';box.hidden=false;document.querySelector('#consent-status').textContent='فرضیهٔ ساختگی در حافظه همین صفحه نمایش داده شد؛ هیچ داده‌ای به سرور نرفت.'});
+revoke.addEventListener('click',()=>{resetPrivateState();document.querySelector('#consent-status').textContent='رضایت لغو شد؛ فرضیه و منابع انتخابی از حافظهٔ همین صفحه پاک شدند.'});
+updateAccount();
 </script>
 </body>
 </html>
