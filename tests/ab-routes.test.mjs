@@ -26,6 +26,9 @@ test('A/B sends identical case, question, model and generation settings; only go
     const result=await response.json();
     assert.deepEqual(result.answers.map(x=>x.receipt.request_id).sort(),['avalai-1','avalai-2']);
     assert.ok(result.answers.every(x=>x.receipt.completion_id.startsWith('completion-')));
+    assert.deepEqual(result.settings,{max_tokens:600,temperature:0,top_p:1});
+    assert.equal(result.experiment_version,'SYN-GOV-001-v1');
+    assert.ok(result.answers.every(x=>JSON.stringify(x.receipt.settings)===JSON.stringify(result.settings)));
   } finally { globalThis.fetch=originalFetch; }
 });
 
