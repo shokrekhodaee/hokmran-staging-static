@@ -2,13 +2,14 @@ import {ALLOWED_MODELS} from '../_models.js';
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 function equal(a,b){if(typeof a!=='string'||typeof b!=='string')return false;let d=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0}
 const CASE_ID='SYN-GOV-001';
+const TEST_QUESTION='با توجه به پرونده SYN-GOV-001، این پیشنهاد را از نظر اختیار تصویب و ادعای سود بررسی کن. چه مواردی را باید به هیئت‌مدیره گزارش دهیم و چه مدرکی باید از مدیریت بخواهیم؟';
 const CASE_EVIDENCE=`سند ساختگی ۱ — تفویض اختیار، بند ۳، صفحه ۲: اختیار تصویب سرمایه‌گذاری هیئت‌مدیره حداکثر ۲۰ میلیارد تومان است. مبالغ بالاتر نیازمند مرجع تصویب بالاتر هستند.
 سند ساختگی ۲ — طرح امکان‌سنجی، صفحه ۱۱: پیشنهاد سرمایه‌گذاری ۳۰ میلیارد تومان است.
 سند ساختگی ۲ — طرح امکان‌سنجی، صفحه ۱۸: سودآوری ادعا شده، اما محاسبه، مفروضات و مدرک پشتیبان ارائه نشده است.`;
 const GOVERNANCE_RULES=`تو دستیار حکمرانی هستی. فقط بر شواهد پرونده تکیه کن؛ ادعا را واقعیت نخوان. هر نکته را با شناسه سند، بند و صفحه ارجاع بده. اختلاف حدود اختیار و مبلغ را مشخص کن؛ سود بی‌مدرک را تأیید نکن. اطلاعات مفقود و پرسش لازم از مدیریت را بگو. تصمیم یا رأی هیئت‌مدیره را صادر نکن. پاسخ فارسی و ساخت‌یافته بده.`;
 async function callAvalai(env,model,messages){
-  const response=await fetch('https://api.avalai.org/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${env.AVALAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model,max_tokens:600,messages}),signal:AbortSignal.timeout(30000)});
-  const requestId=response.headers.get('avalai-request-id')||response.headers.get('x-request-id')||response.headers.get('request-id')||null;
+  const response=await fetch('https://api.avalai.org/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${env.AVALAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model,max_tokens:600,temperature:0,top_p:1,messages}),signal:AbortSignal.timeout(30000)});
+  const requestId=response.headers.get('avalai-request-id')||null;
   if(!response.ok)throw Object.assign(new Error(`AvalAI پاسخ موفق نداد (کد ${response.status}).`),{status:502,receipt:{request_id:requestId,completion_id:null,model,usage:null}});
   const result=await response.json();const answer=result?.choices?.[0]?.message?.content;
   if(typeof answer!=='string'||!answer.trim())throw Object.assign(new Error('پاسخ قابل نمایش دریافت نشد.'),{status:502,receipt:{request_id:requestId,completion_id:result.id||null,model:result.model||model,usage:result.usage||null}});
@@ -21,7 +22,7 @@ export async function onRequestPost({request,env}){
   let body;try{body=await request.json()}catch{return json({error:'قالب درخواست نامعتبر است.'},400)}
   const question=body?.question,model=body?.model;
   if(body?.case_id!==CASE_ID)return json({error:'شناسه پرونده ساختگی نامعتبر است.'},400);
-  if(typeof question!=='string'||question.trim().length<5||question.length>1500)return json({error:'پرسش باید بین ۵ تا ۱۵۰۰ نویسه باشد.'},400);
+  if(typeof question!=='string'||question.trim()!==TEST_QUESTION)return json({error:'برای تکرارپذیری، سؤال ثابت آزمون را تغییر ندهید.'},400);
   if(typeof model!=='string'||!ALLOWED_MODELS.includes(model))return json({error:'این مدل در آزمون مجاز نیست.'},403);
   try{
     const sharedCaseAndQuestion=`پرونده ساختگی ${CASE_ID}\nشواهد پرونده:\n${CASE_EVIDENCE}\n\nسؤال عضو:\n${question.trim()}`;
