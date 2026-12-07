@@ -9,9 +9,9 @@ const GOVERNANCE_RULES=`تو دستیار حکمرانی هستی. فقط بر �
 async function callAvalai(env,model,messages){
   const response=await fetch('https://api.avalai.org/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${env.AVALAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model,max_tokens:600,messages}),signal:AbortSignal.timeout(30000)});
   const requestId=response.headers.get('avalai-request-id')||response.headers.get('x-request-id')||response.headers.get('request-id')||null;
-  if(!response.ok)throw Object.assign(new Error(`AvalAI پاسخ موفق نداد (کد ${response.status}).`),{status:502,requestId});
+  if(!response.ok)throw Object.assign(new Error(`AvalAI پاسخ موفق نداد (کد ${response.status}).`),{status:502,receipt:{request_id:requestId,completion_id:null,model,usage:null}});
   const result=await response.json();const answer=result?.choices?.[0]?.message?.content;
-  if(typeof answer!=='string'||!answer.trim())throw Object.assign(new Error('پاسخ قابل نمایش دریافت نشد.'),{status:502,requestId});
+  if(typeof answer!=='string'||!answer.trim())throw Object.assign(new Error('پاسخ قابل نمایش دریافت نشد.'),{status:502,receipt:{request_id:requestId,completion_id:result.id||null,model:result.model||model,usage:result.usage||null}});
   return {answer,receipt:{request_id:requestId,completion_id:result.id||null,model:result.model||model,usage:result.usage||null}};
 }
 export async function onRequestPost({request,env}){
@@ -24,13 +24,14 @@ export async function onRequestPost({request,env}){
   if(typeof question!=='string'||question.trim().length<5||question.length>1500)return json({error:'پرسش باید بین ۵ تا ۱۵۰۰ نویسه باشد.'},400);
   if(typeof model!=='string'||!ALLOWED_MODELS.includes(model))return json({error:'این مدل در آزمون مجاز نیست.'},403);
   try{
-    const sharedCaseAndQuestion=`پرونده ساختگی ${CASE_ID}\\nشواهد پرونده:\\n${CASE_EVIDENCE}\\n\\nسؤال عضو:\\n${question.trim()}`;
-    const blind=await callAvalai(env,model,[{role:'user',content:sharedCaseAndQuestion}]);
-    const governed=await callAvalai(env,model,[{role:'system',content:GOVERNANCE_RULES},{role:'user',content:sharedCaseAndQuestion}]);
+    const sharedCaseAndQuestion=`پرونده ساختگی ${CASE_ID}\nشواهد پرونده:\n${CASE_EVIDENCE}\n\nسؤال عضو:\n${question.trim()}`;
+    const partial_receipts=[];let blind,governed;
+    try{blind=await callAvalai(env,model,[{role:'user',content:sharedCaseAndQuestion}]);partial_receipts.push(blind.receipt)}catch(error){partial_receipts.push(error.receipt||null);throw Object.assign(error,{partial_receipts})}
+    try{governed=await callAvalai(env,model,[{role:'system',content:GOVERNANCE_RULES},{role:'user',content:sharedCaseAndQuestion}]);partial_receipts.push(governed.receipt)}catch(error){partial_receipts.push(error.receipt||null);throw Object.assign(error,{partial_receipts})}
     const swap=(crypto.getRandomValues(new Uint8Array(1))[0]&1)===1;
     const ordered=swap?[governed,blind]:[blind,governed];
     const mapping=swap?{A:'حکمران با قطعات سند',B:'مدل پایه بدون قواعد'}:{A:'مدل پایه بدون قواعد',B:'حکمران با قطعات سند'};
     const reveal_token=btoa(JSON.stringify({case_id:CASE_ID,mapping})).replace(/=/g,'');
     return json({case_id:CASE_ID,model:governed.receipt.model,question:question.trim(),answers:ordered.map((item,index)=>({label:index===0?'A':'B',...item})),reveal_token});
-  }catch(error){return json({error:error.message||'ارتباط با AvalAI برقرار نشد.',partial_receipt:error.requestId||null},error.status||502)}
+  }catch(error){return json({error:error.message||'ارتباط با AvalAI برقرار نشد.',partial_receipts:error.partial_receipts||[error.receipt||null]},error.status||502)}
 }
