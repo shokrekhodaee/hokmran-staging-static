@@ -10,10 +10,10 @@ const GOVERNANCE_RULES=`تو دستیار حکمرانی هستی. فقط بر �
 async function callAvalai(env,model,messages){
   const response=await fetch('https://api.avalai.org/v1/chat/completions',{method:'POST',headers:{Authorization:`Bearer ${env.AVALAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model,...MODEL_SETTINGS,messages}),signal:AbortSignal.timeout(30000)});
   const requestId=response.headers.get('avalai-request-id')||null;
-  if(response.ok&&!requestId)throw Object.assign(new Error('هدر avalai-request-id برای رسید معتبر دریافت نشد.'),{status:502,receipt:{request_id:null,completion_id:null,model,usage:null}});
-  if(!response.ok)throw Object.assign(new Error(`AvalAI پاسخ موفق نداد (کد ${response.status}).`),{status:502,receipt:{request_id:requestId,completion_id:null,model,usage:null}});
+  if(response.ok&&!requestId)throw Object.assign(new Error('هدر avalai-request-id برای رسید معتبر دریافت نشد.'),{status:502,receipt:{request_id:null,completion_id:null,model,settings:MODEL_SETTINGS,usage:null}});
+  if(!response.ok)throw Object.assign(new Error(`AvalAI پاسخ موفق نداد (کد ${response.status}).`),{status:502,receipt:{request_id:requestId,completion_id:null,model,settings:MODEL_SETTINGS,usage:null}});
   const result=await response.json();const answer=result?.choices?.[0]?.message?.content;
-  if(typeof answer!=='string'||!answer.trim())throw Object.assign(new Error('پاسخ قابل نمایش دریافت نشد.'),{status:502,receipt:{request_id:requestId,completion_id:result.id||null,model:result.model||model,usage:result.usage||null}});
+  if(typeof answer!=='string'||!answer.trim())throw Object.assign(new Error('پاسخ قابل نمایش دریافت نشد.'),{status:502,receipt:{request_id:requestId,completion_id:result.id||null,model:result.model||model,settings:MODEL_SETTINGS,usage:result.usage||null}});
   return {answer,receipt:{request_id:requestId,completion_id:result.id||null,model:result.model||model,settings:MODEL_SETTINGS,usage:result.usage||null}};
 }
 export async function onRequestPost({request,env}){
