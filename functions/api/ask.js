@@ -26,6 +26,10 @@ export async function onRequestPost({request,env}){
   try{
     const blind=await callAvalai(env,model,[{role:'user',content:question.trim()}]);
     const governed=await callAvalai(env,model,[{role:'system',content:GOVERNANCE_RULES},{role:'user',content:`شناسه پرونده: ${CASE_ID}\nشواهد مجاز پرونده:\n${CASE_EVIDENCE}\n\nسؤال عضو (همان متن مقایسه):\n${question.trim()}`}]);
-    return json({case_id:CASE_ID,model:governed.receipt.model,question:question.trim(),answers:[{label:'A',...blind},{label:'B',...governed}],note:'شناسه A/B برای ارزیابی کور است. در این پیاده‌سازی A مدل پایه و B زمینه‌سازی حکمرانی را دریافت می‌کند.'});
+    const swap=(crypto.getRandomValues(new Uint8Array(1))[0]&1)===1;
+    const ordered=swap?[governed,blind]:[blind,governed];
+    const mapping=swap?{A:'حکمران با قطعات سند',B:'مدل پایه بدون قواعد'}:{A:'مدل پایه بدون قواعد',B:'حکمران با قطعات سند'};
+    const reveal_token=btoa(JSON.stringify({case_id:CASE_ID,mapping})).replace(/=/g,'');
+    return json({case_id:CASE_ID,model:governed.receipt.model,question:question.trim(),answers:ordered.map((item,index)=>({label:index===0?'A':'B',...item})),reveal_token});
   }catch(error){return json({error:error.message||'ارتباط با AvalAI برقرار نشد.',partial_receipt:error.requestId||null},error.status||502)}
 }
