@@ -12,7 +12,7 @@ async function callAvalai(env,model,messages){
   if(!response.ok)throw Object.assign(new Error(`AvalAI پاسخ موفق نداد (کد ${response.status}).`),{status:502,requestId});
   const result=await response.json();const answer=result?.choices?.[0]?.message?.content;
   if(typeof answer!=='string'||!answer.trim())throw Object.assign(new Error('پاسخ قابل نمایش دریافت نشد.'),{status:502,requestId});
-  return {answer,receipt:{request_id:result.id||requestId,model:result.model||model,usage:result.usage||null}};
+  return {answer,receipt:{request_id:requestId,completion_id:result.id||null,model:result.model||model,usage:result.usage||null}};
 }
 export async function onRequestPost({request,env}){
   if(!env.AVALAI_API_KEY||!env.TEST_ACCESS_CODE)return json({error:'تنظیمات سرور هنوز کامل نشده است.'},503);
@@ -24,8 +24,9 @@ export async function onRequestPost({request,env}){
   if(typeof question!=='string'||question.trim().length<5||question.length>1500)return json({error:'پرسش باید بین ۵ تا ۱۵۰۰ نویسه باشد.'},400);
   if(typeof model!=='string'||!ALLOWED_MODELS.includes(model))return json({error:'این مدل در آزمون مجاز نیست.'},403);
   try{
-    const blind=await callAvalai(env,model,[{role:'user',content:question.trim()}]);
-    const governed=await callAvalai(env,model,[{role:'system',content:GOVERNANCE_RULES},{role:'user',content:`شناسه پرونده: ${CASE_ID}\nشواهد مجاز پرونده:\n${CASE_EVIDENCE}\n\nسؤال عضو (همان متن مقایسه):\n${question.trim()}`}]);
+    const sharedCaseAndQuestion=`پرونده ساختگی ${CASE_ID}\\nشواهد پرونده:\\n${CASE_EVIDENCE}\\n\\nسؤال عضو:\\n${question.trim()}`;
+    const blind=await callAvalai(env,model,[{role:'user',content:sharedCaseAndQuestion}]);
+    const governed=await callAvalai(env,model,[{role:'system',content:GOVERNANCE_RULES},{role:'user',content:sharedCaseAndQuestion}]);
     const swap=(crypto.getRandomValues(new Uint8Array(1))[0]&1)===1;
     const ordered=swap?[governed,blind]:[blind,governed];
     const mapping=swap?{A:'حکمران با قطعات سند',B:'مدل پایه بدون قواعد'}:{A:'مدل پایه بدون قواعد',B:'حکمران با قطعات سند'};
