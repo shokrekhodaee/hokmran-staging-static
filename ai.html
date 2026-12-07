@@ -12,7 +12,7 @@
     header strong{font-size:23px}a{color:#16847a}header a{color:#c5e3d2;text-decoration:none}
     main{max-width:850px;margin:35px auto;padding:0 20px}h1{font-size:28px;margin:0 0 12px}p{color:#55737b}
     .card{background:white;border:1px solid #e1e8eb;border-radius:15px;padding:26px;margin:22px 0}
-    label{display:block;font-weight:bold;margin:13px 0 5px}textarea,input{width:100%;border:1px solid #cadcdd;border-radius:9px;padding:12px;font:inherit;font-size:16px}
+    label{display:block;font-weight:bold;margin:13px 0 5px}textarea,input,select{width:100%;border:1px solid #cadcdd;border-radius:9px;padding:12px;font:inherit;font-size:16px;background:white}
     textarea{resize:vertical;min-height:140px}button{background:#176b68;color:white;border:0;border-radius:9px;padding:12px 23px;font:inherit;cursor:pointer;margin-top:18px}
     button:disabled{opacity:.55;cursor:wait}.notice{background:#edf5f2;border-right:4px solid #69a79b;padding:12px 17px;border-radius:8px}
     #answer{white-space:pre-wrap}#status{color:#9a4935}footer{font-size:13px;color:#789098;margin:35px 0}
@@ -22,11 +22,13 @@
 <header><strong>حکمران</strong><a href="/">بازگشت به فضای کاری</a></header>
 <main>
   <h1>آزمون دستیار تصمیم‌گیری</h1>
-  <p>یک پرسش درباره سناریوی ساختگی مطرح کنید و پاسخ AvalAI را ببینید.</p>
-  <div class="notice">فقط داده ساختگی وارد کنید. این نسخه پرونده یا گفت‌وگو را ذخیره نمی‌کند.</div>
+  <p>مدل را انتخاب کنید و با سناریوی ساختگی پاسخ دستیار را امتحان کنید.</p>
+  <div class="notice">این نسخه فقط آزمون است و پرداخت یا کیف اعتبار واقعی ندارد. داده واقعی شرکت و هیئت‌مدیره وارد نکنید.</div>
   <form class="card" id="ask">
     <label for="code">رمز آزمون</label>
     <input id="code" type="password" autocomplete="off" required placeholder="رمز اختصاصی آزمون">
+    <label for="model">مدل هوش مصنوعی</label>
+    <select id="model" required><option value="">در حال دریافت فهرست مدل‌ها…</option></select>
     <label for="question">پرسش شما</label>
     <textarea id="question" maxlength="1500" minlength="5" required>برای تصمیم‌گیری درباره سرمایه‌گذاری در خط تولید، چه شواهدی را باید از مدیرعامل بخواهیم؟</textarea>
     <button id="send">ارسال پرسش</button>
@@ -41,13 +43,19 @@
     event.preventDefault();status.textContent='';result.hidden=true;
     const button=document.querySelector('#send');button.disabled=true;button.textContent='در حال دریافت پاسخ…';
     try{
-      const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value},body:JSON.stringify({question:document.querySelector('#question').value})});
+      const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json','X-Hokmran-Test-Code':document.querySelector('#code').value},body:JSON.stringify({model:document.querySelector('#model').value,question:document.querySelector('#question').value})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||'درخواست ناموفق بود.');
       document.querySelector('#answer').textContent=data.answer;result.hidden=false;
     }catch(error){status.textContent=error.message||'ارتباط برقرار نشد.'}
     finally{button.disabled=false;button.textContent='ارسال پرسش'}
   });
+  fetch('/api/models').then(response=>response.json()).then(data=>{
+    if(!Array.isArray(data.models)||!data.models.length)throw Error('فهرست مدل‌ها در دسترس نیست.');
+    document.querySelector('#model').replaceChildren(...data.models.map(item=>{
+      const option=document.createElement('option');option.value=item.id;option.textContent=item.name;return option;
+    }));
+  }).catch(()=>{document.querySelector('#model').replaceChildren(new Option('gpt-4.1-mini (پیش‌فرض)','gpt-4.1-mini'))});
 </script>
 </body>
 </html>
