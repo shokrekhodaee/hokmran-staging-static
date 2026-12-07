@@ -50,12 +50,12 @@
     }catch(error){status.textContent=error.message||'ارتباط برقرار نشد.'}
     finally{button.disabled=false;button.textContent='ارسال پرسش'}
   });
-  fetch('/api/models').then(response=>response.json()).then(data=>{
+  fetch('/api/models?v=2',{cache:'no-store'}).then(response=>response.json()).then(data=>{
     if(!Array.isArray(data.models)||!data.models.length)throw Error('فهرست مدل‌ها در دسترس نیست.');
     document.querySelector('#model').replaceChildren(...data.models.map(item=>{
       const option=document.createElement('option');option.value=item.id;option.textContent=item.name;return option;
     }));
-  }).catch(()=>{document.querySelector('#model').replaceChildren(new Option('gpt-4.1-mini (پیش‌فرض)','gpt-4.1-mini'))});
+  }).catch(()=>{document.querySelector('#model').replaceChildren(new Option('فهرست مدل‌ها در دسترس نیست',''))});
 </script>
 </body>
 </html>
